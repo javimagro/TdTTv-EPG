@@ -35,3 +35,7 @@ El workflow `Publish compact EPG` se ejecuta cada seis horas y también admite
 ejecución manual. Primero valida que existan todos los canales configurados y
 solo después reemplaza la rama de datos, preservando así el último conjunto
 válido si una fuente externa falla.
+
+Para España se usa el XMLTV de IPTV-EPG.org, con EPGShare01 ES1 como
+alternativa. Cada fuente debe aportar programación vigente para los 15
+canales antes de poder publicarse. El fanart se extrae de la fuente elegida.

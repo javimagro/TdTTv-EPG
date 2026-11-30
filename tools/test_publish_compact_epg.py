@@ -7,7 +7,36 @@ import unittest
 from datetime import datetime, timedelta, timezone
 
 from epg_format import GuideSchedule
-from publish_compact_epg import FANART_MAGIC, FANART_VERSION, build_fanart_entries
+from publish_compact_epg import (
+    FANART_MAGIC,
+    FANART_VERSION,
+    build_fanart_entries,
+    validate_current_programs,
+)
+
+
+class CurrentProgrammeTest(unittest.TestCase):
+    def test_rejects_expired_and_future_only_schedules(self):
+        now = datetime(2026, 11, 30, 10, tzinfo=timezone.utc)
+        hour = timedelta(hours=1)
+        channels = [{"name": "Canal", "epgId": "Canal.TV"}]
+        for start, end in ((now - hour, now), (now + hour, now + 2 * hour)):
+            schedule = GuideSchedule(
+                programs=[("Programa", "", "", "", start, end)], current=None, next=None,
+            )
+            with self.subTest(start=start), self.assertRaisesRegex(RuntimeError, "Canal"):
+                validate_current_programs({"Canal.TV": schedule}, channels, now)
+
+    def test_accepts_programme_at_its_start_time(self):
+        now = datetime(2026, 11, 30, 10, tzinfo=timezone.utc)
+        schedule = GuideSchedule(
+            programs=[("Programa", "", "", "", now, now + timedelta(hours=1))],
+            current=None,
+            next=None,
+        )
+        validate_current_programs(
+            {"Canal.TV": schedule}, [{"name": "Canal", "epgId": "Canal.TV"}], now,
+        )
 
 
 class FanartPublisherTest(unittest.TestCase):

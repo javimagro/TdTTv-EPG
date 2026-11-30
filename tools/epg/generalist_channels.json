@@ -10,7 +10,7 @@
     {"name": "Mega", "epgId": "Mega.es", "aliases": ["mega"]},
     {"name": "Neox", "epgId": "Neox.es", "aliases": ["neox"]},
     {"name": "Nova", "epgId": "Nova.es", "aliases": ["nova"]},
-    {"name": "FDF", "epgId": "FDF.TV", "sourceIds": ["FactoriadeFiccion.es"], "aliases": ["fdf", "fdftv"]},
+    {"name": "FDF", "epgId": "FDF.TV", "sourceIds": ["FactoriadeFiccion.es", "FDF.Telecinco.es"], "aliases": ["fdf", "fdftv"]},
     {"name": "Divinity", "epgId": "Divinity.TV", "sourceIds": ["Divinity.es"], "aliases": ["divinity", "divinitytv"]},
     {"name": "Energy", "epgId": "Energy.TV", "sourceIds": ["Energy.es"], "aliases": ["energy", "energytv"]},
     {"name": "Be Mad", "epgId": "BeMad.TV", "sourceIds": ["BeMad.es"], "aliases": ["bemad", "bemadtv"]},

@@ -39,6 +39,7 @@ def parse_args():
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--asset-output", type=Path)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--require-current", action="store_true")
     return parser.parse_args()
 
 
@@ -234,6 +235,19 @@ def compact_schedules(schedules, channels):
     return compact
 
 
+def validate_current_programs(schedules, channels, now):
+    missing = [
+        channel["name"]
+        for channel in channels
+        if not any(
+            program[4] <= now < program[5]
+            for program in schedules[channel["epgId"]].programs
+        )
+    ]
+    if missing:
+        raise RuntimeError("Missing current programmes: " + ", ".join(missing))
+
+
 def gzip_file(source, destination):
     with source.open("rb") as input_stream, destination.open("wb") as output_stream:
         with gzip.GzipFile(fileobj=output_stream, mode="wb", filename="", mtime=0) as gzip_stream:
@@ -283,6 +297,8 @@ def main():
         schedules = parse_xmltv_schedules(args.input.resolve().as_uri())
         source_description = "XMLTV source"
     compact = compact_schedules(schedules, config[args.country])
+    if args.require_current:
+        validate_current_programs(compact, config[args.country], datetime.now(timezone.utc))
     fanart_schedules = schedules
     if args.fanart_input:
         fanart_schedules = parse_xmltv_schedules(args.fanart_input.resolve().as_uri())
