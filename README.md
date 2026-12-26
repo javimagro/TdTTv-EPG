@@ -32,10 +32,17 @@ arranque.
 ## Actualización
 
 El workflow `Publish compact EPG` se ejecuta cada seis horas y también admite
-ejecución manual. Primero valida que existan todos los canales configurados y
-solo después reemplaza la rama de datos, preservando así el último conjunto
-válido si una fuente externa falla.
+ejecución manual. Valida los canales y la programación vigente de cada país
+por separado, probando su fuente alternativa si la principal falla. Reino Unido
+usa el código `uk` de IPTV-EPG.org en lugar de `gb`.
 
-Para España se usa el XMLTV de IPTV-EPG.org, con EPGShare01 ES1 como
-alternativa. Cada fuente debe aportar programación vigente para los 15
-canales antes de poder publicarse. El fanart se extrae de la fuente elegida.
+Para un país que no pueda actualizarse se conservan los cuatro archivos exactos
+de su última publicación válida, incluida la fecha original del manifiesto.
+La publicación se prepara en un directorio temporal y solo reemplaza la rama
+`epg-data` cuando están completos los seis países y al menos uno se ha
+actualizado. Si falta algún conjunto de datos anterior necesario o es inválido,
+o fallan todas las fuentes, la rama publicada permanece intacta.
+
+El resumen del workflow indica qué países se han actualizado y cuáles se han
+conservado; los avisos registran la fuente que falló. Los datos retenidos no
+se presentan como recién generados.
