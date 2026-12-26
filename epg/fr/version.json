@@ -1,0 +1,13 @@
+{
+  "version": "352e7cbdc84c20d3712267375655d281799783965a9c8d4638673d483d132224",
+  "generatedAt": "2026-12-26T22:03:27.532577+00:00",
+  "country": "fr",
+  "channels": 22,
+  "programs": 3061,
+  "compressedBytes": 306373,
+  "uncompressedBytes": 1126599,
+  "source": "XMLTV source",
+  "fanartVersion": "7b51ab0e09c97e855021f6cc159b1a0244da213d1f70b9082db08ea68e47acef",
+  "fanartPrograms": 3050,
+  "fanartCompressedBytes": 39157
+}
