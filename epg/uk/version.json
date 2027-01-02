@@ -1,0 +1,13 @@
+{
+  "version": "aab94d9907e00f409a95d2e0aa73a5f87c738b3dafa5a54617cfba5ba324376f",
+  "generatedAt": "2027-01-02T06:09:04.818716+00:00",
+  "country": "uk",
+  "channels": 26,
+  "programs": 4687,
+  "compressedBytes": 1645830,
+  "uncompressedBytes": 2795386,
+  "source": "XMLTV source",
+  "fanartVersion": "6661f3b1a5439684347636d020a1b9bb1f494430f8bb7d4393e2627af4280e56",
+  "fanartPrograms": 4687,
+  "fanartCompressedBytes": 1205813
+}

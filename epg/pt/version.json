@@ -1,0 +1,13 @@
+{
+  "version": "2f401d7c0cddd01498063f840ad21c0cd119620407ecd6c29cdb6df2a6cb4685",
+  "generatedAt": "2027-01-02T06:08:52.699408+00:00",
+  "country": "pt",
+  "channels": 14,
+  "programs": 3172,
+  "compressedBytes": 387866,
+  "uncompressedBytes": 1757232,
+  "source": "XMLTV source",
+  "fanartVersion": "6a952303695508f839c38c46db92df1a255892609dbf52da32531c07ad5b158c",
+  "fanartPrograms": 3172,
+  "fanartCompressedBytes": 186422
+}
